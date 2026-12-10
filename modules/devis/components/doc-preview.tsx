@@ -270,7 +270,7 @@ export default function DocPreview({
         </div>
         <div className="bg-white w-full mt-6 border-l-4 py-2 px-4 rounded-md" style={{borderColor:user?.titlesColor || "white"}}>
           <p className="text-sm text-muted-foreground">{settings?.amountPrefix}</p>
-          <p className="font-medium mt-1">{toWords(tax.toFixed(2),{localeCode:"fr-MA"})}</p>
+          <p className="font-medium mt-1">{toWords(total.toFixed(2),{localeCode:"fr-MA"})}</p>
         </div>      
         <p className="text-[12px] text-muted-foreground mt-4">{settings?.paymentTerms}</p>
         {/* NOTES */}
