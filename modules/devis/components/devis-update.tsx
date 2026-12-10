@@ -5,6 +5,7 @@ import { usePushDevis } from "../hooks/mutations/use-push-devis"
 import { useDevisForm } from "../hooks/forms/use-devis-form"
 import DevisHeader from "./devis-header"
 import DevisContent from "./devis-content"
+import { devisPrintPageStyle } from "../constants/print-page-style"
 import { devisWithRefrence } from "../schemas/devis"
 import z from "zod"
 import { useRouter } from "next/navigation"
@@ -32,7 +33,10 @@ export default function({data}:{data:z.infer<typeof devisWithRefrence>}){
     const router = useRouter()
     const {isError,isPending,mutate}= usePushDevis()
 
-    const handlePrint =useReactToPrint({contentRef: previewRef})
+    const handlePrint =useReactToPrint({
+      contentRef: previewRef,
+      pageStyle: devisPrintPageStyle,
+    })
 
     const selectedClientId = form.watch("client")
     

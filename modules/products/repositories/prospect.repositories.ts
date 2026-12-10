@@ -57,6 +57,12 @@ export const productRepository = {
           createdAt: "desc",
         },
       },
+      stockLots: {
+        orderBy: [
+          { isBlocked: "asc" },
+          { entryDate: "desc" },
+        ],
+      },
     }})
   },
 
@@ -65,6 +71,19 @@ export const productRepository = {
       orderBy: {
         createdAt: "desc",
       },
+    });
+  },
+
+  async getAllStockLots() {
+    return prisma.stockLot.findMany({
+      include: {
+        product: true,
+        supplier: true,
+      },
+      orderBy: [
+        { isBlocked: "asc" },
+        { entryDate: "desc" },
+      ],
     });
   },
   

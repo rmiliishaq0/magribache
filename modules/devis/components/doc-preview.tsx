@@ -11,6 +11,7 @@ import { DocumentSettings } from "@/modules/settings/types";
 import { readSettings } from "@/modules/settings/utils/read-settings";
 import { toWords } from 'to-words';
 import { paymentMethods } from "@/modules/devis/constants/options-to-frensh";
+import { CldImage } from "next-cloudinary";
 
 
 
@@ -22,6 +23,7 @@ interface DevisPreviewProps {
   isFacture:boolean
   docNumber:string | null
   clientRefrence:string
+  previewRef?: React.RefObject<HTMLDivElement | null>
 }
 
 export default function DocPreview({
@@ -31,8 +33,11 @@ export default function DocPreview({
   form,
   isFacture,
   docNumber,
-  clientRefrence
+  clientRefrence,
+  previewRef,
 }: DevisPreviewProps) {
+  
+
   let defaults :DocumentSettings
   const user =useAuthStore()
 
@@ -51,6 +56,8 @@ export default function DocPreview({
       return acc + (item.quantity * item.unitPrice)
     }, 0) || 0
 
+
+
   const tax =
     values.items?.reduce((acc: number, item: any) => {
       return (
@@ -64,12 +71,19 @@ export default function DocPreview({
     }, 0) || 0
 
   const total = subtotal + tax
+  const footerText = settings?.footer || "Merci pour votre confiance."
+  const footerClassName = "border-t pt-6 text-center text-sm text-muted-foreground wrap-anywhere"
+
   return (
     <div className="sticky top-4 w-full">
 
       {/* A4 PAGE */}
       <div
+        ref={previewRef}
         className="
+          devis-print-page
+          flex
+          flex-col
           bg-white
           text-black
           w-full
@@ -88,8 +102,15 @@ export default function DocPreview({
 
           <div className="flex flex-col items-start">
               {user.logo && user.logo !=undefined && user.logo !=null && user.logo !="undefined"   && (
-                <Image src={"/"+user.logo}  alt="Logo"  width={180}
-  height={80} className="object-contain mb-4" />
+
+                <>
+                <CldImage
+                          src={user.logo}
+                          width={180}
+                          height={80}
+                          alt={"Logo"}
+                          className={"h-full w-full object-contain mb-4"} />
+                 </>
               )}
             <h1 className={`text-3xl font-bold` }   style={{ color: user.titlesColor || "#000" }}
 >
@@ -171,7 +192,7 @@ export default function DocPreview({
     
         <p className="mt-6 font-medium">Mode de paiement : <span className="text-sm text-muted-foreground">{values?.paymentMethod == "check" ? `${paymentMethods[values?.paymentMethod as keyof typeof paymentMethods || "bankTransfer"]} (N° ${values?.chequeNum || ""} - ${values?.bank ||""})` : paymentMethods[values?.paymentMethod as keyof typeof paymentMethods] }</span></p>
         {/* ITEMS TABLE */}
-        <div className="mt-4 overflow-hidden border rounded-lg">
+        <div className="mt-4 overflow-hidden border rounded-lg print:overflow-visible">
           <table className="w-full">
 
             <thead style={{backgroundColor:user.tableBgColor || "oklch(0.97 0 0)" ,color:user.tableFontColor ? "white" :"black"}}>
@@ -214,11 +235,11 @@ export default function DocPreview({
                   return (
                     <tr
                       key={index}
-                      className="border-t"
+                      className="border-t print:break-inside-avoid"
                     >
 
                       <td className="p-4">
-                        {item.article || "Article"}
+                        {item.product || "Article"}
                       </td>
 
                       <td className="p-4">
@@ -303,24 +324,32 @@ export default function DocPreview({
 
         </div>
 
-        <div className="border-t w-full ">
+        <div className="border-t w-full print:break-inside-avoid">
           <div className=" ml-[50%]  mt-6">
             <p className="font-medium decoration-1 underline underline-offset-1">{settings?.recipientSignature || "Signature & Cachet Client"}</p>
             <div className="mt-2">
             {user.signature && user.signature !=undefined && user.signature !=null && user.signature !="undefined" && (
-              <Image width={250}
-  height={120}
-  className="object-contain" src={"/"+user.signature} alt="signature"/>
+  
+  <CldImage
+                          src={user.signature}
+                          width={250}
+                          height={120}
+                          alt={"signature"}
+                          className={"h-full w-full object-contain"} />
             )}
           </div>
           </div>
         </div>
 
-        <div className="mt-20 border-t pt-6 text-center text-sm text-muted-foreground">
-
-          {settings?.footer ||"Merci pour votre confiance."}
-
+        <div className="devis-print-footer-space hidden" aria-hidden="true">
+          <div className="pt-4">
+            <div className={footerClassName}>{footerText}</div>
+          </div>
         </div>
+
+        <footer className={`devis-print-footer mt-auto ${footerClassName}`}>
+          {footerText}
+        </footer>
 
       </div>
 

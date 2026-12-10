@@ -6,6 +6,7 @@ import { useEffect, useState ,useRef, useMemo} from "react"
 import { useReactToPrint } from "react-to-print"
 import DevisHeader from "@/modules/devis/components/devis-header";
 import DevisContent from "@/modules/devis/components/devis-content";
+import { devisPrintPageStyle } from "@/modules/devis/constants/print-page-style"
 import { devisWithRefrence } from "@/modules/devis/schemas/devis";
 import { useDevisForm } from "@/modules/devis/hooks/forms/use-devis-form";
 import { useGetAllPartners } from "@/modules/devis/hooks/queries/use-get-all-partners";
@@ -80,7 +81,10 @@ export default function DevisCreatePage() {
     }, [selectedClientId, getAllPartners?.data])
 
 
-   const handlePrint = useReactToPrint({contentRef: previewRef,})
+   const handlePrint = useReactToPrint({
+    contentRef: previewRef,
+    pageStyle: devisPrintPageStyle,
+  })
 
   const {isError,isPending,mutate}= usePushDevis()
 

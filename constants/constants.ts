@@ -55,7 +55,7 @@ export const sideBarecontents = {
         },
         {
           title:"Matières Premières",
-          href:"/admin/stock/raw-materials",
+          href:"/admin/stock/stock-lots",
         },
         {
           title:"Produits Finis",

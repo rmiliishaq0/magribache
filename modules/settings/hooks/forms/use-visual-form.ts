@@ -13,6 +13,8 @@ export function useVisualForm(){
 
     return (useForm<SettingsValues>({
             resolver: zodResolver(visualSchema),
+            mode: "onChange",
+            shouldFocusError: true,
             defaultValues: {  logo: company.logo ?? undefined, signature: company.signature ?? undefined, watermark: company.watermark ?? undefined, titlesColor: company.titlesColor ?? "#D97706",tableFontColor:company.tableFontColor ??"#ffffff" ,tableBgColor:company.tableBgColor ?? "#D97706"},
         }))
     

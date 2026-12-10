@@ -38,6 +38,12 @@ export default async function Product({params}:{params:Promise<{reference:string
                     trackLot:result.product?.trackLot ?? undefined,
                     trackSerialNumber:result.product?.trackSerialNumber ?? undefined,
                     suppliers:result.product?.suppliers ?? undefined,
+                    stockLots:result.product?.stockLots?.map((lot)=>({
+                        ...lot,
+                        quantityInitial:Number(lot.quantityInitial),
+                        quantityAvailable:Number(lot.quantityAvailable),
+                        totalCost:lot.totalCost ? Number(lot.totalCost) : null,
+                    })),
                 }
     return (
         <Card className="mb-6">
@@ -46,7 +52,7 @@ export default async function Product({params}:{params:Promise<{reference:string
                 <ProductInfo product={data}/>
                 <ProspectHistorique activities={data?.activity}/>
                 <ProductSuppliers suppliers={[]}/>
-                <ProductStockLot productStockLot={[]}/>
+                <ProductStockLot productStockLot={data.stockLots}/>
                 <ProductMouvments productMouvments={result.product?.stockMovements}/>
             </CardContent>
         </Card>

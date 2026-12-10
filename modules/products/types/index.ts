@@ -55,11 +55,11 @@ export type ProductMouvmentsType ={
 export type ProductStockLotType ={
     id:number
     lotNumber : string | null
-    entryDate:Date | null 
+    entryDate:Date | string | null
     quantityInitial :number | null
     quantityAvailable:number | null
     unit:StockUnit
     totalCost:number | null
-    expiryDate:Date | null,
+    expiryDate:Date | string | null,
     isBlocked:boolean | null
 }

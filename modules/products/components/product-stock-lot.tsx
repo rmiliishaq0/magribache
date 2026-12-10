@@ -17,7 +17,6 @@ import { columns } from "../columns/stock-lot";
 
 
 export default function ProductStockLot({productStockLot}:{productStockLot:ProductStockLotType[] | undefined}){
-    const data = null
      const [pagination, setPagination] =useState({
         pageIndex: 0,
         pageSize: 10,
@@ -54,9 +53,9 @@ export default function ProductStockLot({productStockLot}:{productStockLot:Produ
                 <CardTitle className="text-lg font-bold text-secondary">Lots de stock</CardTitle>
             </CardHeader>
             <CardContent>
-                {data ? 
-                <DataTable<ProductStockLotType> isPending={!data} table={table}/>
-                : <div className="pb-6 text-muted-foreground flex items-center justify-center text-md ">Il n'y a pas de lots de stock</div>}
+                {productStockLot?.length ?
+                <DataTable<ProductStockLotType> isPending={false} table={table}/>
+                : <div className="pb-6 text-muted-foreground flex items-center justify-center text-md ">Il n&apos;y a pas de lots de stock</div>}
             </CardContent>
         </Card>
     )

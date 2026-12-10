@@ -267,6 +267,39 @@ export const productService = {
       }
     },
 
+    async getStockLots() {
+      try {
+        const auth = await requireAuth();
+
+        if (auth.error) {
+          return {
+            success: false,
+            message: "Unauthorized",
+          };
+        }
+
+        const lots = await productRepository.getAllStockLots();
+
+        return {
+          success: true,
+          lots: lots.map((lot) => ({
+            ...lot,
+            entryDate: lot.entryDate.toISOString(),
+            expiryDate: lot.expiryDate?.toISOString() ?? null,
+            quantityInitial: Number(lot.quantityInitial),
+            quantityAvailable: Number(lot.quantityAvailable),
+            totalCost: lot.totalCost === null ? null : Number(lot.totalCost),
+          })),
+        };
+      } catch (err) {
+        console.error(err);
+        return {
+          success: false,
+          message: "Une erreur s'est produite",
+        };
+      }
+    },
+
      async getSuppliersWithProducts(){
         try{
             const auth = await requireAuth()

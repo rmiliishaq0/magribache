@@ -33,10 +33,10 @@ export const documentSettingsSchema = z.object({
 });
 
 export const visualSchema = z.object({
-    logo:z.union([z.instanceof(File).optional(),z.string().optional()]) ,
-    signature: z.union([z.instanceof(File).optional(),z.string().optional()]),
+    logo:z.string().optional() ,
+    signature: z.string().optional(),
     titlesColor: z.string().optional(),
-    watermark: z.union([z.instanceof(File).optional(), z.string().optional()]),
+    watermark: z.string().optional(),
     tableBgColor:z.string().optional(),
     tableFontColor:z.string().optional()
 });

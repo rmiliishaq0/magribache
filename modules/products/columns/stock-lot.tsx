@@ -67,8 +67,8 @@ export const columns:ColumnDef<ProductStockLotType>[] = [
     header:"Statut",
     cell:({row})=>(
       <div className="min-w-32">
-          <Badge variant="outline" className={productStatusColors[row.original.isBlocked ? "ACTIVE":"INACTIVE"]}>
-          {row.original.isBlocked ? "Disponible" :"Pas disponible"}
+          <Badge variant="outline" className={productStatusColors[row.original.isBlocked ? "INACTIVE":"ACTIVE"]}>
+          {row.original.isBlocked ? "Bloqué" : "Disponible"}
         </Badge>
       </div>
     )
@@ -78,7 +78,7 @@ export const columns:ColumnDef<ProductStockLotType>[] = [
     header:"Quantité initiale",
     cell:({row})=>(
       <div className="min-w-32">
-          {row.original.quantityInitial || "aucune"}
+          {row.original.quantityInitial ?? "0"}
       </div>
     )
   },
@@ -87,7 +87,7 @@ export const columns:ColumnDef<ProductStockLotType>[] = [
     header: "Quantité disponible",
     cell: ({ row }) => (
       <div className="min-w-32">
-          {row.original.quantityAvailable || "aucune"}
+          {row.original.quantityAvailable ?? "0"}
       </div>
     ),
   },

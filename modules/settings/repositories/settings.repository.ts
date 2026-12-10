@@ -7,7 +7,11 @@ export const settingsRepository={
         if (!email) throw new Error("A valid email is required to update settings");
         return prisma.admin.update({
             where:{email},
-            data:{...data,logo:String(data.logo),signature:String(data.signature),watermark:String(data.watermark)}
+            data: {
+                ...data,
+                ...(data.logo && { logo: data.logo }),
+                ...(data.signature && { signature: data.signature }),
+            }
         }
     )
     }

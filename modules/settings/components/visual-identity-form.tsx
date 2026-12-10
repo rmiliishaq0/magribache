@@ -42,29 +42,34 @@ export default function VisualIdentityForm() {
     <Card className=" px-6 py-6 min-w-0">
             <div className="flex justify-between items-center gap-3 border-b border-slate-100 pb-4">
       <div className="flex items-start gap-3"><span className="flex size-8 items-center justify-center rounded-xl bg-primary/10 text-primary"><Palette className="size-4" /></span><div><h1 className="text-sm font-bold text-slate-900">Logos, Filigrane & Identité Visuelle</h1><p className="mt-0.5 text-[10px] text-slate-500">Gérez vos logos, filigranes transparents et cachets pour vos documents imprimés.</p></div></div>
-      <Button form={"form"} disabled={!form.formState.isValid || isPending || form.formState.isSubmitting || !form.formState.isDirty}  type="submit">
+      <Button form={"form"} disabled={!form.formState.isValid || isPending || form.formState.isSubmitting }  type="submit">
                 {isPending || form.formState.isSubmitting ? <Spinner />: "Enregistrer"}
           </Button>
           </div>
       <form id="form" onSubmit={form.handleSubmit(save)} className="mt-4 space-y-5">
-        <div className="grid w-full min-w-0 max-w-full gap-3 md:grid-cols-[repeat(3,minmax(0,1fr))]">
+        <div className="grid w-full min-w-0 max-w-full gap-3 md:grid-cols-[repeat(2,minmax(0,1fr))]">
+            
             <UploadBox
-              logo={company.logo ?? undefined}
-              name="logo"
-              label="1. Logo en-tête"
-              hint="S’affiche dans le coin supérieur de vos factures et devis."
-              icon={<ImageIcon className="size-5" />}
-              control={form.control}
-            />
+                name="logo"
+                label="1. Logo en-tête"
+                hint="S’affiche dans le coin supérieur de vos factures et devis."
+                icon={<ImageIcon className="size-5" />}
+                form={form}
+                logo={company.logo ?? undefined}
+                value={company.logo ? {url:company.logo,publicId:company.logo} : null}
+                onChange={(image) => {company.setAuthState({ ...company, logo: image?.url ?? null })}}
+              />
+            
 
-            <UploadBox
+
+            {/* <UploadBox
               logo={company.watermark ?? undefined}
               name="watermark"
               label="2. Filigrane fond"
               hint="Centré en filigrane discret au milieu de vos documents."
               icon={<Palette className="size-5" />}
               control={form.control}
-            />
+            /> */}
 
             <UploadBox
               logo={company.signature ?? undefined}
@@ -72,7 +77,9 @@ export default function VisualIdentityForm() {
               label="3. Cachet & signature"
               hint="S’affiche dans la zone de validation et signature en bas de page."
               icon={<Stamp className="size-5" />}
-              control={form.control}
+              form={form}
+              value={company.signature ? {url:company.signature,publicId:company.signature} : null}
+              onChange={(image) => {company.setAuthState({ ...company, signature: image?.url ?? null })}}
             />
           </div>
         <section className="border-t border-slate-100 pt-4">
