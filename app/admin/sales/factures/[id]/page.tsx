@@ -5,7 +5,7 @@ import {
     ResizablePanel,
     ResizablePanelGroup,
   } from "@/components/ui/resizable"
-import DevisForm from "@/components/doc-from"
+import DevisForm from "@/modules/devis/components/doc-from"
 import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { useForm } from "react-hook-form"
@@ -21,6 +21,7 @@ import {toast} from "sonner"
 import { createDevis, getDoc } from "@/utils/Apis"
 import { useParams, useRouter } from "next/navigation"
 import DocPreview from "@/components/doc-preview"
+import { documentPrintOptions } from "@/modules/devis/utils/print-document"
   
   export default function DevisCreatePage() {
     const { id } = useParams<{ id: string }>();
@@ -35,7 +36,7 @@ import DocPreview from "@/components/doc-preview"
             },
     })     
     const router = useRouter()
-    const previewRef =useRef<HTMLDivElement>(null)
+    const previewRef =useRef<HTMLElement>(null)
     const clientQuery = useClients({},true)
     const [client,setClient] = useState({name:"",email:"",phone:""})
     const form = useForm<z.infer<typeof devisSchema>>({
@@ -79,12 +80,13 @@ import DocPreview from "@/components/doc-preview"
    const handlePrint =
   useReactToPrint({
     contentRef: previewRef,
+    ...documentPrintOptions,
   })
 
   useEffect(() => {
       if (data?.docs) {
         const formData = data?.docs
-        form.reset({"client": formData?.clientId,devise:formData?.devise,devisDate:formData?.dateDocument,dateValidite:formData?.dateValidite,statut:formData?.status,reference:formData?.reference,items:formData.items.map((item) => ({
+        form.reset({"client": formData?.clientId,devise:formData?.devise,devisDate:formData?.dateDocument,dateValidite:formData?.dateValidite,statut:formData?.status,reference:formData?.reference,items:formData.items.map((item: any) => ({
     article: item.article ?? "",
     quantity: item.quantite ?? 1,
     unitPrice: item.prixUnitaire ?? 0,
@@ -125,17 +127,16 @@ import DocPreview from "@/components/doc-preview"
             >
               <ResizablePanel defaultSize="40%" className="w-full">
                 <div className="flex h-full  justify-center p-4 w-full">
-                  <DevisForm onSubmit={onSubmit} client={clientQuery?.data?.clients ?? []} form={form} />
+                  <DevisForm onSubmit={onSubmit as any} clients={clientQuery?.data?.clients ?? []} form={form as any} />
                 </div>
               </ResizablePanel>
               <ResizableHandle />
               <ResizablePanel defaultSize="60%" className="w-full">
-                <div ref={previewRef} className="flex h-full w-full justify-center p-4 w-full">
-                  <DocPreview  docNumber={data?.docs?.numero} isFacture ={true} name={client.name} email={client.email} phone={client.phone} form={form}/>
+                <div className="flex h-full w-full justify-center p-4 w-full">
+                  <DocPreview  docNumber={data?.docs?.numero} isFacture ={true} name={client.name} email={client.email} phone={client.phone} form={form} previewRef={previewRef}/>
                 </div>
               </ResizablePanel>
             </ResizablePanelGroup>  
           </div>
     )
   }
-  
