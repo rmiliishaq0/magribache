@@ -32,9 +32,9 @@ export default function CompanyProfileForm() {
     form.reset({email:company.email || undefined ,currency:company.currency || "MAD" ,tva:company.tva || 20.,name: company.name ?? "", address: company.address ?? "", phone: company.phone ?? "", website: company.website ?? "", description: company.description ?? "Informations générales de l'entreprise", logo: company.logo ?? undefined, profileImage: company.profilIcon ?? undefined, signature: company.signature ?? undefined, footerText: company.footerText ?? "" });
   }, [company, form]);
 
-  const onSubmit = (data:SettingsValues)=>{
-      mutate({...data,logo:String(data.logo),signature:String(data.signature),watermark:String(data.watermark)})
-    }
+  const onSubmit = ({ email, name, address, phone, website, description, currency, tva }: SettingsValues) => {
+    mutate({ email, name, address, phone, website, description, currency, tva })
+  }
   return (
     <Card className="px-6 py-6">
       <div className="flex justify-between items-center gap-3 border-b border-slate-100 pb-4">

@@ -1,14 +1,11 @@
 
-import { Field, FieldError, FieldLabel } from "@/components/ui/field";
-import { Controller, useForm } from "react-hook-form";
+import { Field, FieldLabel } from "@/components/ui/field";
+import type { useForm } from "react-hook-form";
 import { visualSchema } from "../schamas/settings";
 import z from "zod";
-import { Input } from "@/components/ui/input";
 import Image from "next/image";
-import {
-  CldImage,
-  CldUploadWidget,
-} from "next-cloudinary";
+import { CldUploadWidget } from "next-cloudinary";
+import { visualAssetSource } from "../utils/visual-asset-source";
 
 
 type VisualValues = z.infer<typeof visualSchema>;
@@ -36,6 +33,8 @@ export default function UploadBox({
   onChange: (image: UploadedImage | null) => void;
   form: ReturnType<typeof useForm<VisualValues>>;
 }) {
+  const source = visualAssetSource(value?.url || value?.publicId);
+
   return (
     <CldUploadWidget
         uploadPreset="image_upload"
@@ -75,11 +74,12 @@ form.setValue(name, info.secure_url)
                       htmlFor={name}
                       className="mt-3 flex h-24 w-full min-w-0 max-w-full cursor-pointer flex-col items-center justify-center gap-2 overflow-hidden rounded-lg border border-dashed border-primary/40 bg-primary/5 text-primary"
                     >
-                      { value?.publicId && value?.publicId !== "undefined" ? 
-                        <CldImage
-                          src={value?.publicId}
+                      {source ?
+                        <Image
+                          src={source}
                           width={200}
                           height={200}
+                          unoptimized
                           alt={name}
                           className={"h-full w-full object-contain"} />
         
@@ -105,6 +105,3 @@ form.setValue(name, info.secure_url)
 
   );
 }
-
-      
-  

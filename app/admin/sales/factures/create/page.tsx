@@ -13,6 +13,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { devisSchema } from "@/utils/schema"
 import { z} from "zod"
 import DocPreview from "@/components/doc-preview"
+import { documentPrintOptions } from "@/modules/devis/utils/print-document"
 import { useClients } from "@/hooks/querys"
 import { useEffect, useState ,useRef, RefObject} from "react"
 import { useReactToPrint } from "react-to-print"
@@ -24,7 +25,7 @@ import { useRouter } from "next/navigation"
   
   export default function DevisCreatePage() {
     const router = useRouter()
-    const previewRef =useRef<HTMLDivElement>(null)
+    const previewRef =useRef<HTMLElement>(null)
     const clientQuery = useClients({},true)
     const [client,setClient] = useState({name:"",email:"",phone:""})
     const form = useForm<z.infer<typeof devisSchema>>({
@@ -65,6 +66,7 @@ import { useRouter } from "next/navigation"
    const handlePrint =
   useReactToPrint({
     contentRef: previewRef,
+    ...documentPrintOptions,
   })
 
   const {isError,isPending,mutate}=useMutation({
@@ -103,12 +105,11 @@ import { useRouter } from "next/navigation"
               </ResizablePanel>
               <ResizableHandle />
               <ResizablePanel defaultSize="60%" className="w-full">
-                <div ref={previewRef} className="flex h-full w-full justify-center p-4 w-full">
-                  <DocPreview isFacture={true} name={client.name} email={client.email} phone={client.phone} form={form}/>
+                <div className="flex h-full w-full justify-center p-4 w-full">
+                  <DocPreview isFacture={true} name={client.name} email={client.email} phone={client.phone} form={form} previewRef={previewRef}/>
                 </div>
               </ResizablePanel>
             </ResizablePanelGroup>  
           </div>
     )
   }
-  

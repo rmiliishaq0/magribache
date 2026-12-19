@@ -52,8 +52,10 @@ export const devisColumn :ColumnDef<Devis & {id:number}>[]=[
     header: "Référence",
     cell: ({ row }) => {
       return <div className="min-w-32">
-        <Button   variant="link" className="w-fit px-0 text-left text-foreground">
-          {row.original.numero || row.original.reference || "aucune"}
+        <Button   variant="link" className="w-fit px-0 text-left text-foreground" >
+          <Link href={"/admin/devis/"+row.original.reference} >
+            {row.original.numero || row.original.reference || "aucune"}
+          </Link>
         </Button>
       </div>
     },
@@ -107,9 +109,9 @@ export const devisColumn :ColumnDef<Devis & {id:number}>[]=[
   },
   {
     id: "actions",
-    cell: () => (
+    cell: ({ row }) => (
       <Button variant={"outline"} >
-        <Link href={"/admin/sales"}>
+        <Link href={"/admin/devis/"+row.original.reference} >
           <Eye/>
         </Link>
       </Button>

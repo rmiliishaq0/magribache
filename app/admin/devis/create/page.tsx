@@ -2,19 +2,20 @@
 
 import { Card ,CardContent} from "@/components/ui/card"
 import { z} from "zod"
-import { useEffect, useState ,useRef, useMemo} from "react"
+import { useEffect, useRef, useMemo} from "react"
 import { useReactToPrint } from "react-to-print"
 import DevisHeader from "@/modules/devis/components/devis-header";
 import DevisContent from "@/modules/devis/components/devis-content";
-import { devisPrintPageStyle } from "@/modules/devis/constants/print-page-style"
+import { documentPrintOptions } from "@/modules/devis/utils/print-document"
 import { devisWithRefrence } from "@/modules/devis/schemas/devis";
 import { useDevisForm } from "@/modules/devis/hooks/forms/use-devis-form";
 import { useGetAllPartners } from "@/modules/devis/hooks/queries/use-get-all-partners";
 import { useGetReference } from "@/modules/devis/hooks/queries/use-get-reference"
 import { usePushDevis } from "@/modules/devis/hooks/mutations/use-push-devis"
 import { useDebouncedCallback } from 'use-debounce';
-import { useRouter } from "next/navigation"
+import {useRouter } from "next/navigation"
 import { toast } from "sonner"
+import { useSearchParams } from "next/navigation";
 
 
 type Partner={
@@ -26,17 +27,24 @@ type Partner={
     whatsapp: string | null;
 }
 export default function DevisCreatePage() {
+    const searchParams = useSearchParams()
     const router = useRouter()
- 
+
+    const userId = searchParams.get("user") || null
+  
     const previewRef =useRef<HTMLDivElement>(null)
 
-    const getAllPartners = useGetAllPartners()
+    const getAllPartners = useGetAllPartners(userId ?? undefined)
 
     const refrenceQuery = useGetReference()
+
+    
 
     const reference = useMemo(()=>{
       return refrenceQuery?.data?.reference || ""
     },[refrenceQuery?.data])
+
+    const form = useDevisForm()
 
     const partners = useMemo(()=>{
       return getAllPartners?.data?.clients?.map((i:Partner)=>({label:i.fullName,value:i.reference})) || []
@@ -48,11 +56,13 @@ export default function DevisCreatePage() {
           shouldDirty: false,
         });
       }
-    },[reference])
+    },[reference, form])
 
-    const [client,setClient] = useState({name:"",email:"",phone:"",reference:""})
-
-    const form = useDevisForm()
+    useEffect(() => {
+      if (userId && getAllPartners.data?.clients?.some((partner: Partner) => partner.reference === userId)) {
+        form.setValue("client", userId, { shouldValidate: true })
+      }
+    }, [userId, getAllPartners.data, form])
 
     const {
         isValid,
@@ -64,26 +74,22 @@ export default function DevisCreatePage() {
 
     const selectedClientId = watch.client
 
-   useEffect(() => {
-
-    const selectedClient =
-      getAllPartners?.data?.clients?.find(
+    const client = useMemo(() => {
+      const selectedClient = getAllPartners.data?.clients?.find(
         (i:Partner) => i.reference === selectedClientId
       )
-
-      setClient({
+      return {
         name: selectedClient?.fullName || "",
         email: selectedClient?.email || "",
         phone: selectedClient?.phone || "",
         reference:selectedClient?.reference || "",
-      })
-
-    }, [selectedClientId, getAllPartners?.data])
+      }
+    }, [selectedClientId, getAllPartners.data])
 
 
    const handlePrint = useReactToPrint({
     contentRef: previewRef,
-    pageStyle: devisPrintPageStyle,
+    ...documentPrintOptions,
   })
 
   const {isError,isPending,mutate}= usePushDevis()

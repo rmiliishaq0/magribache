@@ -1,16 +1,8 @@
 "use client";
 
-import DevisPreview from "@/modules/devis/components/doc-preview";
+import DevisPreview, { type DocumentPreviewProps } from "@/modules/devis/components/doc-preview";
 
-export default function DocPreview(props: {
-  form: any;
-  name: string;
-  email: string;
-  phone: string;
-  isFacture: boolean;
-  docNumber?: string | null;
-  clientRefrence?: string;
-}) {
+export default function DocPreview(props: DocumentPreviewProps) {
   return (
     <DevisPreview
       {...props}

@@ -54,7 +54,7 @@ export default function ClientHeader({client}:{client :z.infer<typeof crmSchemaW
                             </Breadcrumb>
                     </div>
                     <div className="flex gap-2">
-                        <Button><Plus/> Créer devis</Button>
+                        <Button onClick={()=>{router.push(`/admin/devis/create?user=${client.reference}`)}}><Plus/> Créer devis</Button>
                         <Button variant={"outline"}><ShoppingCart/> Créer une commande</Button>
                         <Popover>
                             <PopoverTrigger asChild >

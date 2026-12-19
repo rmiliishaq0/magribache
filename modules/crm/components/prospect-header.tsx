@@ -57,7 +57,7 @@ export default function ProspectHeader({prospect}:{prospect :z.infer<typeof crmS
                             </Breadcrumb>
                     </div>
                     <div className="flex gap-2">
-                        <Button><Plus/> Créer devis</Button>
+                        <Button onClick={()=>router.push(`/admin/devis/create?user=${prospect.reference}`)}><Plus/> Créer devis</Button>
                         <Button variant={"outline"} onClick={()=>move.mutate(prospect.reference,{onSuccess:()=>router.push("/admin/crm")})}><User/> Convertir en client</Button>
                         <Popover>
                             <PopoverTrigger asChild >

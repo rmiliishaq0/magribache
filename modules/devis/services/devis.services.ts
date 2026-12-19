@@ -74,7 +74,7 @@ export const devisService = {
       };
     }
     },
-    async getAllPartners(){
+    async getAllPartners(reference?: string){
         try{
             const auth = await requireAuth()
 
@@ -84,7 +84,7 @@ export const devisService = {
             message: "Unauthorized",
             };
             }
-            const clients = await devisRepository.getAllPartners()
+            const clients = await devisRepository.getAllPartners(reference)
             return {
                 success: true,
                 clients

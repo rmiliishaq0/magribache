@@ -23,7 +23,7 @@ export default function DocumentStructureForm() {
   const [isChange,setIsChange]= useState(false)
   useEffect(() => {
     const settings:DocumentSettings = readSettings(company.documentSettings,defaults)
-    defaults={  priceMode:settings?.priceMode || "ht",  totalHtLabel:settings?.totalHtLabel || "Total HT", totalVatLabel:settings?.totalVatLabel || "Total TVA", netLabel:settings?.netLabel || "Net à Payer", recipientSignature:settings?.recipientSignature || "", amountPrefix:settings?.amountPrefix || "Arrêté le présent document à la somme de :", paymentTerms:settings?.paymentTerms || "50% à la commande 50% à la livraison", footer: "" };
+    defaults={  priceMode:settings?.priceMode || "ht",  totalHtLabel:settings?.totalHtLabel || "Total HT", totalVatLabel:settings?.totalVatLabel || "Total TVA", netLabel:settings?.netLabel || "Net à Payer", amountPrefix:settings?.amountPrefix || "Arrêté le présent document à la somme de :", paymentTerms:settings?.paymentTerms || "50% à la commande 50% à la livraison", footer: "" };
     setSettings(settings)
   }, [company.documentSettings]);
   const update = <K extends keyof DocumentSettings>(key: K, value: DocumentSettings[K]) => setSettings((current) => ({ ...current, [key]: value }));
@@ -40,11 +40,10 @@ export default function DocumentStructureForm() {
     <SectionCard save={save} isChange={isChange} first isSaving={isPending} icon={<SlidersHorizontal className="size-4" />} title="Mode d’affichage des prix" description="Choisissez si vos tableaux PDF affichent les prix unitaires en Hors Taxe (HT) ou Tout Compris (TTC).">
       <ChoiceGrid value={settings.priceMode} onChange={(value) =>{setIsChange(value != defaults.priceMode); update("priceMode", value as "ht" | "ttc")}} choices={[{ value: "ht", title: "Mode Classique (HT)", detail: "Affiche P.U. HT et Total HT dans le tableau avec calcul TVA au récapitulatif. Recommandé B2B." }, { value: "ttc", title: "Mode Simplifié (TTC)", detail: "Affiche directement les montants Toutes Taxes Comprises (TTC) par article. Idéal pour particuliers." }]} />
     </SectionCard>
-    <SectionCard save={save} isChange={isChange} isSaving={isPending} icon={<TextCursorInput className="size-4" />} title="Libellés personnalisés" description="Personnalisez les intitulés de totaux, signatures et phrases de clôture."><div className="grid gap-3 sm:grid-cols-3">
+    <SectionCard save={save} isChange={isChange} isSaving={isPending} icon={<TextCursorInput className="size-4" />} title="Libellés personnalisés" description="Personnalisez les intitulés des totaux et la phrase de clôture."><div className="grid gap-3 sm:grid-cols-3">
       <MiniInput label="Libellé total HT" value={settings.totalHtLabel} onChange={(value) =>{setIsChange(value != defaults.priceMode); update("totalHtLabel", value)}} />
       <MiniInput label="Libellé total TVA" value={settings.totalVatLabel} onChange={(value) =>{setIsChange(value != defaults.priceMode); update("totalVatLabel", value)}} />
       <MiniInput label="Libellé net à payer" value={settings.netLabel} onChange={(value) =>{setIsChange(value != defaults.priceMode); update("netLabel", value)} }/>
-      <MiniInput label="Signature destinataire" value={settings.recipientSignature} onChange={(value) =>{setIsChange(value != defaults.priceMode); update("recipientSignature", value)}} />
       <div className="sm:col-span-2">
         <MiniInput label="Préfixe montant en lettres" value={settings.amountPrefix} onChange={(value) =>{setIsChange(value != defaults.priceMode); update("amountPrefix", value)}} />
         </div>

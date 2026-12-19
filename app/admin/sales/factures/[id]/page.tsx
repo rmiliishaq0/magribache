@@ -21,6 +21,7 @@ import {toast} from "sonner"
 import { createDevis, getDoc } from "@/utils/Apis"
 import { useParams, useRouter } from "next/navigation"
 import DocPreview from "@/components/doc-preview"
+import { documentPrintOptions } from "@/modules/devis/utils/print-document"
   
   export default function DevisCreatePage() {
     const { id } = useParams<{ id: string }>();
@@ -35,7 +36,7 @@ import DocPreview from "@/components/doc-preview"
             },
     })     
     const router = useRouter()
-    const previewRef =useRef<HTMLDivElement>(null)
+    const previewRef =useRef<HTMLElement>(null)
     const clientQuery = useClients({},true)
     const [client,setClient] = useState({name:"",email:"",phone:""})
     const form = useForm<z.infer<typeof devisSchema>>({
@@ -79,6 +80,7 @@ import DocPreview from "@/components/doc-preview"
    const handlePrint =
   useReactToPrint({
     contentRef: previewRef,
+    ...documentPrintOptions,
   })
 
   useEffect(() => {
@@ -130,12 +132,11 @@ import DocPreview from "@/components/doc-preview"
               </ResizablePanel>
               <ResizableHandle />
               <ResizablePanel defaultSize="60%" className="w-full">
-                <div ref={previewRef} className="flex h-full w-full justify-center p-4 w-full">
-                  <DocPreview  docNumber={data?.docs?.numero} isFacture ={true} name={client.name} email={client.email} phone={client.phone} form={form}/>
+                <div className="flex h-full w-full justify-center p-4 w-full">
+                  <DocPreview  docNumber={data?.docs?.numero} isFacture ={true} name={client.name} email={client.email} phone={client.phone} form={form} previewRef={previewRef}/>
                 </div>
               </ResizablePanel>
             </ResizablePanelGroup>  
           </div>
     )
   }
-  

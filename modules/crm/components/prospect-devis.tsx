@@ -12,11 +12,10 @@ import {
   getPaginationRowModel,
   getSortedRowModel,
 } from "@tanstack/react-table"
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { devisColumn } from "../columns/devis";
 
 export default function ProspectDevis({devis}:{devis:Devis[] | undefined}){
-    const data = null
      const [pagination, setPagination] =useState({
         pageIndex: 0,
         pageSize: 10,
@@ -53,8 +52,8 @@ export default function ProspectDevis({devis}:{devis:Devis[] | undefined}){
                 <CardTitle className="text-lg font-bold text-secondary">Devis liés</CardTitle>
             </CardHeader>
             <CardContent>
-                {data ? 
-                <DataTable<Devis & {id:number}> isPending={!data} table={table}/>
+                {devis ? 
+                <DataTable<Devis & {id:number}> isPending={!devis} table={table}/>
                 : <div className="pb-6 text-muted-foreground flex items-center justify-center text-md ">Il n'y a pas de devis</div>}
             </CardContent>
         </Card>

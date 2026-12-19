@@ -2,6 +2,6 @@
 
 import { devisService } from "../services/devis.services";
 
-export async function getAllPartners(){
-    return devisService.getAllPartners()
+export async function getAllPartners(reference?: string){
+    return devisService.getAllPartners(reference)
 }

@@ -17,6 +17,9 @@ export const devisRepository = {
             },
             take: filters.take,
             skip: filters.skip,
+            orderBy:{
+                createdAt:"desc"
+            },
             include:{
                 client:true,
                 items:true
@@ -79,8 +82,11 @@ export const devisRepository = {
             },
         });
         },
-    async getAllPartners() {  
+    async getAllPartners(reference?: string) {
         return prisma.businessPartner.findMany({
+            where: reference
+                ? { reference, type: { in: ["CLIENT", "PROSPECT"] } }
+                : { OR: [{ type: "CLIENT" }, { type: "PROSPECT" }] },
             select: {
                 reference: true,
                 fullName: true,

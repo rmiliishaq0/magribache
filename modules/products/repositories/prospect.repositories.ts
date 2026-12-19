@@ -34,7 +34,10 @@ export const productRepository = {
         ...(filters.date?.to && {createdAt: {...(filters.date?.from && {gte: startOfDay(filters.date.from)}), lte: endOfDay(filters.date.to)}})
       },
       take:filters.take,
-      skip:filters.skip   
+      skip:filters.skip,
+      orderBy:{
+        createdAt:"desc"
+      } 
     })     
   },
 
